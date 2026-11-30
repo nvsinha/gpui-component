@@ -58,7 +58,7 @@ gpui-shell = { path = "crates/shell", version = "0.9.0" }
 gpui-webview = { path = "crates/webview", version = "0.9.0" }
 story = { path = "crates/story" }
 
-# Ghostex fork: GPUI comes from Zed's git repository instead of the `gpui-pre-*`
+# Captain fork: GPUI comes from Zed's git repository instead of the `gpui-pre-*`
 # snapshots, so a host application can redirect every GPUI crate to its own
 # patched Zed checkout with `[patch."https://github.com/zed-industries/zed"]`.
 # The snapshots are published copies of Zed's crates under other package names,
@@ -70,7 +70,7 @@ gpui_web = { git = "https://github.com/zed-industries/zed" }
 gpui_macros = { git = "https://github.com/zed-industries/zed" }
 reqwest_client = { git = "https://github.com/zed-industries/zed" }
 sum-tree = { git = "https://github.com/zed-industries/zed", package = "sum_tree" }
-# GPUI Fast is optional and unused by the Ghostex fork (a host patches `gpui` itself);
+# GPUI Fast is optional and unused by the Captain fork (a host patches `gpui` itself);
 # the crates' `gpui-fast` features still name these, so they stay declared.
 gpui-fast = { package = "gpui-fast", version = "0.1.13", features = ["windows-manifest-provided-by-host"] }
 gpui-fast-platform = { package = "gpui-fast-platform", version = "0.1.13", features = ["font-kit", "x11", "wayland", "runtime_shaders"] }

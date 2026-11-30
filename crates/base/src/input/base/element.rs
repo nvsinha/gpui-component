@@ -2708,7 +2708,7 @@ impl<M: InputModeKind> TextElement<M> {
         pills
     }
 
-    /// Ghostex fork: the boxes under framed replacements, drawn before the
+    /// Captain fork: the boxes under framed replacements, drawn before the
     /// selection and the text so both read over them.
     fn paint_inline_replacement_frames(pills: &[InlineReplacementPill], window: &mut Window) {
         for pill in pills {
@@ -2742,7 +2742,7 @@ impl<M: InputModeKind> TextElement<M> {
         }
     }
 
-    /// Ghostex fork: a replacement's leading marks, from its left edge in,
+    /// Captain fork: a replacement's leading marks, from its left edge in,
     /// and its trailing marks, from its right edge in.
     fn paint_inline_replacement_marks(
         pill: &InlineReplacementPill,
@@ -2769,7 +2769,7 @@ impl<M: InputModeKind> TextElement<M> {
         }
     }
 
-    /// Ghostex fork: one mark of a replacement, its left edge at `x`.
+    /// Captain fork: one mark of a replacement, its left edge at `x`.
     fn paint_inline_replacement_mark(
         pill: &InlineReplacementPill,
         mark: &super::inline_replacement::InlineReplacementMark,

@@ -2,7 +2,7 @@ use gpui::{Action, App, KeyBinding, KeyBindingContextPredicate};
 
 /// A key binding whose keystrokes may name `secondary-` (Cmd on macOS, Ctrl elsewhere).
 ///
-/// Ghostex fork: GPUI's `KeyBinding::new` parses its keystrokes without an
+/// Captain fork: GPUI's `KeyBinding::new` parses its keystrokes without an
 /// operating system since Zed made `Modifiers::secondary` web-platform aware
 /// (389c22e1c7), so `KeyBinding::new("secondary-enter", ..)` panics. This
 /// resolves `secondary-` from `cx.platform_info().os`, as `KeyBinding::load`

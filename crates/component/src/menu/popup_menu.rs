@@ -1393,7 +1393,7 @@ impl PopupMenu {
             Size::Small => (rems(1.25), options.radius.half()),
             _ => (rems(1.625), options.radius),
         };
-        // Ghostex fork: an appearance gives an absolute item height; the
+        // Captain fork: an appearance gives an absolute item height; the
         // default heights stay in rems (#3809).
         let item_height: gpui::AbsoluteLength = self
             .appearance

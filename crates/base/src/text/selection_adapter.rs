@@ -405,7 +405,7 @@ impl TextViewSelectionAdapter {
             .paint_touch_handles(layout, color, window, cx);
     }
 
-    // Ghostex fork: only upstream's table layout (`TableCellElement`) calls this.
+    // Captain fork: only upstream's table layout (`TableCellElement`) calls this.
     #[allow(dead_code)]
     pub(super) fn record_table_cell(&self, bounds: Bounds<Pixels>, cx: &App) {
         self.selection.record_table_cell(bounds, cx);

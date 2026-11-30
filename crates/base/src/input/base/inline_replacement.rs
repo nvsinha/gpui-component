@@ -48,28 +48,28 @@ pub struct InlineReplacement {
     pub pointer: bool,
     /// Text the window's tooltip shows while the pointer rests on the replacement.
     pub tooltip: Option<SharedString>,
-    /// Ghostex fork: the icon's own tint, when it differs from the text's (an
+    /// Captain fork: the icon's own tint, when it differs from the text's (an
     /// agent's logo in its brand colour).
     pub icon_color: Option<Hsla>,
-    /// Ghostex fork: the replacement text's weight, when it differs from the line's.
+    /// Captain fork: the replacement text's weight, when it differs from the line's.
     pub font_weight: Option<FontWeight>,
-    /// Ghostex fork: a rounded box drawn under the replacement, edge to edge
+    /// Captain fork: a rounded box drawn under the replacement, edge to edge
     /// of its text (which carries its own padding as spaces); a framed
     /// replacement takes a fill under the pointer instead of the dotted rule.
     pub frame: Option<InlineReplacementFrame>,
-    /// Ghostex fork: marks drawn over the replacement's trailing space, laid
+    /// Captain fork: marks drawn over the replacement's trailing space, laid
     /// out from its right edge (the last one nearest it).
     pub trailing: Vec<InlineReplacementMark>,
-    /// Ghostex fork: marks drawn over the replacement's leading space, laid
+    /// Captain fork: marks drawn over the replacement's leading space, laid
     /// out from its left edge (past the frame's `inset_x` and `padding_left`).
     pub leading: Vec<InlineReplacementMark>,
-    /// Ghostex fork: a dotted rule under an unframed replacement's text at all
+    /// Captain fork: a dotted rule under an unframed replacement's text at all
     /// times, faint at rest and full strength under the pointer, in place of
     /// the rule shown only under the pointer.
     pub underline: Option<InlineReplacementUnderline>,
 }
 
-/// Ghostex fork: the dotted rule under a replacement's text (a session's name
+/// Captain fork: the dotted rule under a replacement's text (a session's name
 /// in the chat box). It runs from `start` past the replacement's left edge to
 /// its trailing marks, in the replacement's color at `rest_opacity`, and at
 /// full strength while the pointer is on the replacement.
@@ -83,7 +83,7 @@ pub struct InlineReplacementUnderline {
     pub start: Pixels,
 }
 
-/// Ghostex fork: the box under a framed replacement.
+/// Captain fork: the box under a framed replacement.
 #[derive(Clone, Debug, PartialEq)]
 pub struct InlineReplacementFrame {
     pub border_color: Hsla,
@@ -105,7 +105,7 @@ pub struct InlineReplacementFrame {
     pub gap: Pixels,
 }
 
-/// Ghostex fork: a mark drawn over a replacement's trailing space.
+/// Captain fork: a mark drawn over a replacement's trailing space.
 #[derive(Clone, Debug, PartialEq)]
 pub enum InlineReplacementMark {
     /// A round dot, filled, or a ring of `ring` width when it is not zero.
@@ -150,37 +150,37 @@ impl InlineReplacement {
         }
     }
 
-    /// Ghostex fork: draw a dotted rule under the text at all times.
+    /// Captain fork: draw a dotted rule under the text at all times.
     pub fn underline(mut self, underline: InlineReplacementUnderline) -> Self {
         self.underline = Some(underline);
         self
     }
 
-    /// Ghostex fork: tint the icon apart from the text.
+    /// Captain fork: tint the icon apart from the text.
     pub fn icon_color(mut self, color: impl Into<Hsla>) -> Self {
         self.icon_color = Some(color.into());
         self
     }
 
-    /// Ghostex fork: draw the text at `weight`.
+    /// Captain fork: draw the text at `weight`.
     pub fn font_weight(mut self, weight: FontWeight) -> Self {
         self.font_weight = Some(weight);
         self
     }
 
-    /// Ghostex fork: draw the replacement in a rounded box.
+    /// Captain fork: draw the replacement in a rounded box.
     pub fn frame(mut self, frame: InlineReplacementFrame) -> Self {
         self.frame = Some(frame);
         self
     }
 
-    /// Ghostex fork: draw `marks` over the replacement's leading space.
+    /// Captain fork: draw `marks` over the replacement's leading space.
     pub fn leading(mut self, marks: Vec<InlineReplacementMark>) -> Self {
         self.leading = marks;
         self
     }
 
-    /// Ghostex fork: draw `marks` over the replacement's trailing space.
+    /// Captain fork: draw `marks` over the replacement's trailing space.
     pub fn trailing(mut self, marks: Vec<InlineReplacementMark>) -> Self {
         self.trailing = marks;
         self
@@ -442,7 +442,7 @@ macro_rules! inline_replacement_api {
             /// them again from its own render pass to pick up references the
             /// edit created or changed. Setting an unchanged list is free.
             ///
-            /// CDXC:SessionChat 2026-09-18 WHY: Ghostex composers show markdown
+            /// CDXC:SessionChat 2026-09-18 WHY: Captain composers show markdown
             /// references as pills, and doing that with an overlay or by
             /// storing the pill text in the buffer both lost the real source on
             /// copy and on send.
@@ -469,7 +469,7 @@ macro_rules! inline_replacement_api {
             /// put the caret at, as laid out by the last paint; a replacement
             /// counts as one unit, so the offset is never inside one.
             ///
-            /// CDXC:SessionChat 2026-11-28 WHY: Ghostex moves a quote pill by
+            /// CDXC:SessionChat 2026-11-28 WHY: Captain moves a quote pill by
             /// dragging it to another place in its chat box, which needs the
             /// offset under the pointer without starting a selection drag.
             pub fn offset_at(&self, position: Point<Pixels>) -> usize {

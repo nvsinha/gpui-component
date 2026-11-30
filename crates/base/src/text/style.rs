@@ -70,15 +70,15 @@ pub struct TextViewStyle {
     inline_code_style: Option<InlineCodeStyle>,
     prose_swatch: Option<InlineCodeStyle>,
     default_cursor: bool,
-    // Ghostex fork: the arrow over text instead of the I-beam (links keep the hand).
+    // Captain fork: the arrow over text instead of the I-beam (links keep the hand).
     arrow_over_text: bool,
-    // Ghostex fork: the weight `**strong**` text is drawn at (Settings draws it at 500).
+    // Captain fork: the weight `**strong**` text is drawn at (Settings draws it at 500).
     strong_weight: FontWeight,
-    // Ghostex fork: the colour `**strong**` text is drawn in (`None` keeps the running text's).
+    // Captain fork: the colour `**strong**` text is drawn in (`None` keeps the running text's).
     strong_color: Option<Hsla>,
     /// Explicit inline code refinements, applied after theme and surface colors.
     ///
-    /// Ghostex fork: upstream names this `inline_code_style`; the fork keeps
+    /// Captain fork: upstream names this `inline_code_style`; the fork keeps
     /// that name for its inline code chip ([`InlineCodeStyle`]), so upstream's
     /// refinement is `inline_code_refinement`.
     inline_code_refinement: StyleRefinement,
@@ -386,7 +386,7 @@ impl TextViewStyle {
         self
     }
 
-    /// Ghostex fork: keeps the arrow over selectable text instead of the I-beam,
+    /// Captain fork: keeps the arrow over selectable text instead of the I-beam,
     /// while a link, a decorated reference or a linked image still shows the
     /// pointing hand. Selection works as before. Default `false`.
     pub fn with_arrow_over_text(mut self, arrow_over_text: bool) -> Self {
@@ -394,14 +394,14 @@ impl TextViewStyle {
         self
     }
 
-    /// Ghostex fork: sets the weight `**strong**` text is drawn at. Default
+    /// Captain fork: sets the weight `**strong**` text is drawn at. Default
     /// [`FontWeight::BOLD`].
     pub fn with_strong_weight(mut self, weight: FontWeight) -> Self {
         self.strong_weight = weight;
         self
     }
 
-    /// Ghostex fork: sets the colour `**strong**` text is drawn in. `None`
+    /// Captain fork: sets the colour `**strong**` text is drawn in. `None`
     /// (the default) keeps the running text's colour.
     pub fn with_strong_color(mut self, color: Option<Hsla>) -> Self {
         self.strong_color = color;
@@ -626,19 +626,19 @@ impl TextViewStyle {
         self.default_cursor
     }
 
-    /// Ghostex fork: whether selectable text keeps the arrow; see
+    /// Captain fork: whether selectable text keeps the arrow; see
     /// [`Self::with_arrow_over_text`].
     pub fn arrow_over_text(&self) -> bool {
         self.arrow_over_text
     }
 
-    /// Ghostex fork: the weight `**strong**` text is drawn at; see
+    /// Captain fork: the weight `**strong**` text is drawn at; see
     /// [`Self::with_strong_weight`].
     pub fn strong_weight(&self) -> FontWeight {
         self.strong_weight
     }
 
-    /// Ghostex fork: the colour `**strong**` text is drawn in; see
+    /// Captain fork: the colour `**strong**` text is drawn in; see
     /// [`Self::with_strong_color`].
     pub fn strong_color(&self) -> Option<Hsla> {
         self.strong_color
@@ -822,7 +822,7 @@ mod tests {
 
         assert!(style == style.clone());
         assert_eq!(calls.load(Ordering::Relaxed), 0);
-        // Ghostex fork: the fork's default gap is 1rem (it leaves out #3371), so
+        // Captain fork: the fork's default gap is 1rem (it leaves out #3371), so
         // a distinct gap is 2rem here.
         assert!(style != style.clone().with_paragraph_gap(rems(2.)));
         assert!(style != style.clone().with_dark(!style.is_dark()));

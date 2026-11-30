@@ -1090,7 +1090,7 @@ impl Element for TextView {
         if self.selectable {
             state.read(cx).selection_adapter.begin_frame();
             // CDXC:SessionChat 2026-09-19 WHY:
-            // The window selection layer only sees a press that bubbles all the way to the root, and hosts routinely stop mouse-down propagation on a pane to claim focus (Ghostex's companion pane and subagent card do), which made every TextView inside such a pane unselectable. A press on the view therefore starts the selection here, before its children paint (so a control inside it answers first) and below any host container; the layer still owns blank-space presses, the drag, and the release.
+            // The window selection layer only sees a press that bubbles all the way to the root, and hosts routinely stop mouse-down propagation on a pane to claim focus (Captain's companion pane and subagent card do), which made every TextView inside such a pane unselectable. A press on the view therefore starts the selection here, before its children paint (so a control inside it answers first) and below any host container; the layer still owns blank-space presses, the drag, and the release.
             window.on_mouse_event({
                 let hitbox = prepaint.hitbox.clone();
                 move |event: &MouseDownEvent, phase, window, cx| {
@@ -2021,7 +2021,7 @@ mod tests {
     /// A drag that starts in a table cell selects only in that cell, also when
     /// the pointer leaves the cell. A drag that starts outside the table still
     /// selects through it.
-    #[ignore = "Ghostex fork: selection is the fork's run registry, not upstream's cell-confined geometric selection (#3646)"]
+    #[ignore = "Captain fork: selection is the fork's run registry, not upstream's cell-confined geometric selection (#3646)"]
     #[gpui::test]
     fn table_drag_from_a_cell_stays_in_that_cell(cx: &mut TestAppContext) {
         cx.update(crate::init);
@@ -2207,7 +2207,7 @@ mod tests {
         }
     }
 
-    #[ignore = "Ghostex fork: selection is the fork's run registry, not upstream's cell-confined geometric selection (#3646)"]
+    #[ignore = "Captain fork: selection is the fork's run registry, not upstream's cell-confined geometric selection (#3646)"]
     #[gpui::test]
     fn table_cell_copy_excludes_following_blocks_in_a_scrollable_view(cx: &mut TestAppContext) {
         cx.update(crate::init);
@@ -3451,7 +3451,7 @@ mod tests {
         );
     }
 
-    #[ignore = "Ghostex fork: the fork keeps its own adaptive table layout, not upstream's (#3309)"]
+    #[ignore = "Captain fork: the fork keeps its own adaptive table layout, not upstream's (#3309)"]
     #[test]
     fn table_row_backgrounds_follow_the_frame_corner_radius() {
         use gpui::TestApp;
@@ -3650,7 +3650,7 @@ mod tests {
     /// ratio and wrapping the end of its text onto a line of its own, in the
     /// header and the body alike, and with the cell and frame refinements
     /// the text renders with.
-    #[ignore = "Ghostex fork: the fork keeps its own adaptive table layout, not upstream's (#3399)"]
+    #[ignore = "Captain fork: the fork keeps its own adaptive table layout, not upstream's (#3399)"]
     #[test]
     fn table_keeps_narrow_columns_on_one_line_while_wide_ones_wrap() {
         use crate::text::inline::test_fonts::WideMonoTextSystem;
@@ -4501,7 +4501,7 @@ mod tests {
             assert_eq!(TextSelection::selected_text(window, cx), expected);
         }
 
-        #[ignore = "Ghostex fork: Copy reads the fork's run selection, not upstream's painted projections (#3589)"]
+        #[ignore = "Captain fork: Copy reads the fork's run selection, not upstream's painted projections (#3589)"]
         #[gpui::test]
         fn custom_inline_and_block_copy_project_with_the_text(cx: &mut TestAppContext) {
             struct CustomRoot {

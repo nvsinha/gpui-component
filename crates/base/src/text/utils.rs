@@ -136,7 +136,7 @@ mod tests {
             (703, "AAA"),
             (u32::MAX, "MWLQKWU"),
         ] {
-            // Ghostex: the second level counts in lower-case letters (CSS's `lower-alpha`).
+            // Captain: the second level counts in lower-case letters (CSS's `lower-alpha`).
             let expected = format!("{}. ", label.to_ascii_lowercase());
             assert_eq!(list_item_prefix(0, Some(ordinal), true, 1), expected);
             assert_eq!(

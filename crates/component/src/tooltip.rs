@@ -21,7 +21,7 @@ use crate::{
     text::Text,
 };
 
-/// Ghostex: builds a card in place of a reference's plain tooltip (a chat's session mention shows
+/// Captain: builds a card in place of a reference's plain tooltip (a chat's session mention shows
 /// the session's hover card), or `None` to keep the plain bubble. Both a text view's reference
 /// chips and an input's inline replacements ask it with their tooltip text.
 type ReferenceCardFn =
@@ -31,7 +31,7 @@ struct ReferenceCards(std::sync::Arc<ReferenceCardFn>);
 
 impl gpui::Global for ReferenceCards {}
 
-/// Ghostex: install the builder [`reference_card`] asks.
+/// Captain: install the builder [`reference_card`] asks.
 pub fn set_reference_cards<F>(build: F, cx: &mut App)
 where
     F: Fn(&SharedString, &mut Window, &mut App) -> Option<AnyView> + Send + Sync + 'static,
@@ -39,13 +39,13 @@ where
     cx.set_global(ReferenceCards(std::sync::Arc::new(build)));
 }
 
-/// Ghostex: the card the host builds for a reference's tooltip `text`, if any.
+/// Captain: the card the host builds for a reference's tooltip `text`, if any.
 pub fn reference_card(text: &SharedString, window: &mut Window, cx: &mut App) -> Option<AnyView> {
     let build = cx.try_global::<ReferenceCards>()?.0.clone();
     build(text, window, cx)
 }
 
-/// Ghostex: draws what an in-window bubble shows behind its content (the desktop paints the
+/// Captain: draws what an in-window bubble shows behind its content (the desktop paints the
 /// theme's blurred artwork under the bubble's colour), or `None` to keep the bubble's own fill.
 type TooltipBackdropFn = dyn Fn(gpui::Corners<gpui::Pixels>, &mut Window, &mut App) -> Option<gpui::AnyElement>
     + Send
@@ -56,7 +56,7 @@ struct TooltipBackdrop(std::sync::Arc<TooltipBackdropFn>);
 
 impl gpui::Global for TooltipBackdrop {}
 
-/// Ghostex: install the backdrop every bubble drawn inside its window asks for.
+/// Captain: install the backdrop every bubble drawn inside its window asks for.
 pub fn set_tooltip_backdrop<F>(backdrop: F, cx: &mut App)
 where
     F: Fn(gpui::Corners<gpui::Pixels>, &mut Window, &mut App) -> Option<gpui::AnyElement>
@@ -72,19 +72,19 @@ fn tooltip_backdrop(window: &mut Window, cx: &mut App) -> Option<gpui::AnyElemen
     backdrop(gpui::Corners::all(px(TOOLTIP_RADIUS)), window, cx)
 }
 
-/// Ghostex: the corner radius of every tooltip bubble, in a frosted window or not.
+/// Captain: the corner radius of every tooltip bubble, in a frosted window or not.
 ///
 /// CDXC:Tooltips 2026-10-05 DECISION:
 /// User: "Please make the tooltips in this app all have rounded corners, not square ones." One radius for every tooltip, the 8px the app's menus and popovers already use, replacing the theme's 2px radius (which read as square) and the 5px and 7px values individual tooltips carried. Supersedes the 2026-06-30 5px radius of the React tooltips. Callers must not set their own `.rounded(..)` on a tooltip.
 pub const TOOLTIP_RADIUS: f32 = 8.;
 
-/// Ghostex: the corner radius of a tooltip bubble drawn in a frosted window (the same as every tooltip's).
+/// Captain: the corner radius of a tooltip bubble drawn in a frosted window (the same as every tooltip's).
 pub const FROSTED_TOOLTIP_RADIUS: f32 = TOOLTIP_RADIUS;
 
 static FROSTED_TOOLTIP_ALPHA: std::sync::atomic::AtomicU32 =
     std::sync::atomic::AtomicU32::new(0x3f1e_b852); // 0.62
 
-/// Ghostex: how much of the popover colour a bubble in a frosted window paints over its blur.
+/// Captain: how much of the popover colour a bubble in a frosted window paints over its blur.
 pub fn set_frosted_tooltip_alpha(alpha: f32) {
     FROSTED_TOOLTIP_ALPHA.store(alpha.to_bits(), std::sync::atomic::Ordering::Relaxed);
 }
@@ -104,7 +104,7 @@ enum TooltipContext {
     Element(Box<dyn Fn(&mut Window, &mut App) -> AnyElement>),
 }
 
-/// Ghostex: one gesture row under a tooltip's title ("Interrupt and send now" with its keys).
+/// Captain: one gesture row under a tooltip's title ("Interrupt and send now" with its keys).
 #[derive(Clone, Debug)]
 pub struct TooltipRow {
     label: SharedString,
@@ -152,7 +152,7 @@ pub struct Tooltip {
 impl Tooltip {
     /// Create a Tooltip with a text content.
     ///
-    /// Ghostex: a shortcut written after the label in brackets ("Talk to the voice agent (⌃⌥V)",
+    /// Captain: a shortcut written after the label in brackets ("Talk to the voice agent (⌃⌥V)",
     /// "Back (Ctrl+[)") moves out of the text into the title row's key caps, as if the caller had
     /// passed it to [`Tooltip::keys`] (see [`split_trailing_shortcut`]).
     pub fn new(text: impl Into<Text>) -> Self {
@@ -207,7 +207,7 @@ impl Tooltip {
         self
     }
 
-    /// Ghostex: the title's shortcut as the app writes it ("⌥⌃M"), drawn as key caps on the
+    /// Captain: the title's shortcut as the app writes it ("⌥⌃M"), drawn as key caps on the
     /// title row's right. Takes precedence over [`Tooltip::key_binding`] and [`Tooltip::action`];
     /// an empty chord draws nothing.
     pub fn keys(mut self, chord: impl Into<SharedString>) -> Self {
@@ -215,13 +215,13 @@ impl Tooltip {
         self
     }
 
-    /// Ghostex: adds a gesture row under the title.
+    /// Captain: adds a gesture row under the title.
     pub fn row(mut self, row: TooltipRow) -> Self {
         self.rows.push(row);
         self
     }
 
-    /// Ghostex: adds gesture rows under the title.
+    /// Captain: adds gesture rows under the title.
     pub fn rows(mut self, rows: impl IntoIterator<Item = TooltipRow>) -> Self {
         self.rows.extend(rows);
         self
@@ -262,13 +262,13 @@ impl Render for Tooltip {
         //
         // CDXC:Tooltips 2026-09-24 WHY:
         // Taffy measures a flex item's base and automatic minimum size with its text unwrapped, so a bubble can only shrink to a narrower box (the room next to a native view, see the base `TooltipOverlay`) when every flex item down to the text's container has min-width 0. A bubble that fits keeps its one-line width.
-        // Ghostex: in a frosted window (the desktop's tooltip host under window glass) the bubble
+        // Captain: in a frosted window (the desktop's tooltip host under window glass) the bubble
         // is a thinned fill over the window's blur, which is limited to the bubble's own frame.
         //
         // CDXC:Tooltips 2026-09-26 WHY:
         // The wrapper reports the bubble's laid-out frame (its only child, borders included). A canvas inside the bubble, the obvious way, sits at the bubble's content origin because an absolute child without insets keeps its static position, so the blur ran one padding plus border to the right of the bubble and the bubble no longer matched its text.
         let frosted = window.frosted_surface();
-        // Ghostex: inside its window the bubble may sit on a backdrop the app draws (the theme's
+        // Captain: inside its window the bubble may sit on a backdrop the app draws (the theme's
         // blurred artwork); a bubble in a frosted window has the window's blur instead.
         let backdrop = (!frosted).then(|| tooltip_backdrop(window, cx)).flatten();
         let measure = text_measure(&self.style, window);
@@ -386,15 +386,15 @@ impl Render for Tooltip {
     }
 }
 
-/// Ghostex: the mini menu's frame around its rows, and each row's own inset.
+/// Captain: the mini menu's frame around its rows, and each row's own inset.
 const TOOLTIP_PADDING: f32 = 4.;
 const TOOLTIP_ROW_PADDING_X: f32 = 7.;
 const TOOLTIP_ROW_PADDING_Y: f32 = 4.;
 
-/// Ghostex: the mini menu's text size, 12.5px at the default 16px rem.
+/// Captain: the mini menu's text size, 12.5px at the default 16px rem.
 const TOOLTIP_TEXT_REMS: f32 = 0.78125;
 
-/// Ghostex: a chord as the app writes it, one cap per key: "⌥⌃M" is ⌥ ⌃ M, "⌃Enter" is ⌃ Enter,
+/// Captain: a chord as the app writes it, one cap per key: "⌥⌃M" is ⌥ ⌃ M, "⌃Enter" is ⌃ Enter,
 /// "Ctrl+Alt+M" is Ctrl Alt M. Separate chords (a space between them) stay in order.
 fn chord_keys(chord: &str) -> Vec<SharedString> {
     const MODIFIERS: [char; 5] = ['⌘', '⌃', '⌥', '⇧', '⇪'];
@@ -428,7 +428,7 @@ fn chord_keys(chord: &str) -> Vec<SharedString> {
     keys
 }
 
-/// Ghostex: splits "Label (⌃⌥V)" into the label and the shortcut in its trailing brackets, when
+/// Captain: splits "Label (⌃⌥V)" into the label and the shortcut in its trailing brackets, when
 /// every stroke in the brackets is a chord: one that holds a modifier symbol (⌘ ⌃ ⌥ ⇧) or starts
 /// with a modifier name and a plus ("Ctrl+Alt+V", "Shift+Enter"). "Runs in agentbox (main)" or
 /// "Send (⌃Enter interrupts)" keep their brackets.
@@ -466,7 +466,7 @@ fn is_chord_stroke(stroke: &str) -> bool {
     }
 }
 
-/// Ghostex: a chord drawn as small key caps, right-aligned in a mini menu row.
+/// Captain: a chord drawn as small key caps, right-aligned in a mini menu row.
 fn key_caps(chord: &str, cx: &App) -> impl IntoElement {
     let foreground = cx.theme().popover_foreground;
     div()
@@ -491,10 +491,10 @@ fn key_caps(chord: &str, cx: &App) -> impl IntoElement {
         }))
 }
 
-/// Ghostex: the widest a text tooltip's line may run before it wraps.
+/// Captain: the widest a text tooltip's line may run before it wraps.
 ///
 /// CDXC:Tooltips 2026-09-26 DECISION:
-/// User: "the tooltip should wrap after 60 chars ALWAYS in this app I don't want massive width tooltips". Sixty characters of UI text average 30em (a path measured about half an em per character), in the tooltip's own text size, so a tooltip that sets a smaller size wraps at 60 of its own characters. CSS's `60ch` measures the wide "0" and kept a 71-character path on one line. The React tooltip of the desktop's pages (`packages/components/ui/tooltip.tsx` in Ghostex) uses the same measure.
+/// User: "the tooltip should wrap after 60 chars ALWAYS in this app I don't want massive width tooltips". Sixty characters of UI text average 30em (a path measured about half an em per character), in the tooltip's own text size, so a tooltip that sets a smaller size wraps at 60 of its own characters. CSS's `60ch` measures the wide "0" and kept a 71-character path on one line. The React tooltip of the desktop's pages (`packages/components/ui/tooltip.tsx` in Captain) uses the same measure.
 fn text_measure(style: &StyleRefinement, window: &Window) -> Pixels {
     let rem_size = window.rem_size();
     let font_size = style.text.font_size.map_or_else(
@@ -870,7 +870,7 @@ mod tests {
         assert_tooltip_painted(cx, 1 - index, false);
     }
 
-    #[ignore = "Ghostex fork: managed tooltips use the fork's Root overlay (placements, press flash, host-driven dismissal), not upstream's WindowState trigger tracking (#3492, #3501, #3528)"]
+    #[ignore = "Captain fork: managed tooltips use the fork's Root overlay (placements, press flash, host-driven dismissal), not upstream's WindowState trigger tracking (#3492, #3501, #3528)"]
     #[gpui::test]
     fn tooltips_switch_in_both_directions(cx: &mut TestAppContext) {
         let (mut cx, probe) = open_adjacent_triggers(cx);
@@ -916,7 +916,7 @@ mod tests {
 
     /// A press dismisses the tooltip, and it stays dismissed while the
     /// pointer stays on the trigger; leaving and coming back shows it again.
-    #[ignore = "Ghostex fork: managed tooltips use the fork's Root overlay (placements, press flash, host-driven dismissal), not upstream's WindowState trigger tracking (#3492, #3501, #3528)"]
+    #[ignore = "Captain fork: managed tooltips use the fork's Root overlay (placements, press flash, host-driven dismissal), not upstream's WindowState trigger tracking (#3492, #3501, #3528)"]
     #[gpui::test]
     fn a_press_dismisses_the_tooltip_until_the_pointer_leaves(cx: &mut TestAppContext) {
         let builds = Rc::new(Cell::new(0));
@@ -945,7 +945,7 @@ mod tests {
     /// used to request the tooltip again. The trigger is gone from the next
     /// frame, nothing ever sent the hover-leave, and the tooltip appeared
     /// after the show delay and stayed.
-    #[ignore = "Ghostex fork: managed tooltips use the fork's Root overlay (placements, press flash, host-driven dismissal), not upstream's WindowState trigger tracking (#3492, #3501, #3528)"]
+    #[ignore = "Captain fork: managed tooltips use the fork's Root overlay (placements, press flash, host-driven dismissal), not upstream's WindowState trigger tracking (#3492, #3501, #3528)"]
     #[gpui::test]
     fn clicking_a_trigger_away_does_not_leave_its_tooltip(cx: &mut TestAppContext) {
         let builds = Rc::new(Cell::new(0));
@@ -1107,7 +1107,7 @@ mod tests {
         (cx, buttons, builds)
     }
 
-    #[ignore = "Ghostex fork: managed tooltips use the fork's Root overlay (placements, press flash, host-driven dismissal), not upstream's WindowState trigger tracking (#3492, #3501, #3528)"]
+    #[ignore = "Captain fork: managed tooltips use the fork's Root overlay (placements, press flash, host-driven dismissal), not upstream's WindowState trigger tracking (#3492, #3501, #3528)"]
     #[gpui::test]
     fn removing_button_hides_visible_tooltip(cx: &mut TestAppContext) {
         let (mut cx, buttons, _) = open_buttons(cx, [true, false], Duration::ZERO);
@@ -1128,7 +1128,7 @@ mod tests {
         assert_tooltip_painted(&mut cx, 0, false);
     }
 
-    #[ignore = "Ghostex fork: managed tooltips use the fork's Root overlay (placements, press flash, host-driven dismissal), not upstream's WindowState trigger tracking (#3492, #3501, #3528)"]
+    #[ignore = "Captain fork: managed tooltips use the fork's Root overlay (placements, press flash, host-driven dismissal), not upstream's WindowState trigger tracking (#3492, #3501, #3528)"]
     #[gpui::test]
     fn removing_button_cancels_pending_tooltip(cx: &mut TestAppContext) {
         let (mut cx, buttons, builds) = open_buttons(cx, [true, false], Duration::from_millis(500));

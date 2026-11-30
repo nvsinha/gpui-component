@@ -53,7 +53,7 @@ impl NodeRenderOptions {
 /// The kind of block before the one being rendered, as far as the gaps of
 /// headings and rules care.
 ///
-/// Ghostex fork: only `editor_host::FlowPosition` reads it. The fork leaves
+/// Captain fork: only `editor_host::FlowPosition` reads it. The fork leaves
 /// out #3371's flow gaps, so `NodeRenderOptions` carries no position.
 #[derive(Default, Clone, Copy, PartialEq, Eq, Debug)]
 pub(crate) enum PrevBlock {

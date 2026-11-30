@@ -191,7 +191,7 @@ fn custom_block_selection(
 
 /// A table cell, laid out as its content. Text painted inside it knows its
 /// cell, so a drag that starts in the cell selects only in that cell.
-/// Ghostex fork: unused, the fork keeps its own table layout (see
+/// Captain fork: unused, the fork keeps its own table layout (see
 /// `render_scroll_table`); kept so upstream's code stays as upstream has it.
 #[allow(dead_code)]
 struct TableCellElement(AnyElement);
@@ -2820,9 +2820,9 @@ fn mark_highlight(
 ) -> InlineHighlight {
     let mut highlight = HighlightStyle::default();
     if mark.bold {
-        // Ghostex fork: the style picks the strong weight (default bold).
+        // Captain fork: the style picks the strong weight (default bold).
         highlight.font_weight = Some(node_cx.style.strong_weight());
-        // Ghostex fork: and, when the style names one, the strong colour.
+        // Captain fork: and, when the style names one, the strong colour.
         if let Some(color) = node_cx.style.strong_color() {
             highlight.color = Some(color);
         }
@@ -3464,7 +3464,7 @@ fn hover_link_underline(style: &TextViewStyle) -> Option<gpui::UnderlineStyle> {
         .then(|| link_underline(style))
 }
 
-/// A link's underline: a plain 1px hairline. Ghostex fork: upstream's
+/// A link's underline: a plain 1px hairline. Captain fork: upstream's
 /// translucent link-coloured underline came with #3371's typography, which the
 /// fork leaves out.
 fn link_underline(_style: &TextViewStyle) -> gpui::UnderlineStyle {
@@ -5327,7 +5327,7 @@ mod tests {
             ],
             vec![],
         );
-        // Ghostex fork: the fork's table layout keeps no width cache (see
+        // Captain fork: the fork's table layout keeps no width cache (see
         // `measure_table_column_extents`), so a resource-backed cell is simply
         // measured again on every layout and can get narrower as well as wider.
         in_prepaint(&mut app, move |window, cx| {

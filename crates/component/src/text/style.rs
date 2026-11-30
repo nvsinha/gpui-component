@@ -106,14 +106,14 @@ pub struct TextViewStyle {
     /// unaffected; only the cursor shape is. Default `false`, which keeps the
     /// usual text and link cursors.
     pub default_cursor: bool,
-    /// Ghostex fork: the arrow over selectable text instead of the I-beam; a
+    /// Captain fork: the arrow over selectable text instead of the I-beam; a
     /// link, a decorated reference or a linked image keeps the pointing hand.
     /// Selection works as before. Default `false`.
     pub arrow_over_text: bool,
-    /// Ghostex fork: the weight `**strong**` text is drawn at. Default
+    /// Captain fork: the weight `**strong**` text is drawn at. Default
     /// [`FontWeight::BOLD`].
     pub strong_weight: FontWeight,
-    /// Ghostex fork: the colour `**strong**` text is drawn in. `None` (the
+    /// Captain fork: the colour `**strong**` text is drawn in. `None` (the
     /// default) keeps the running text's colour.
     pub strong_color: Option<Hsla>,
     /// Link text color. `None` keeps the theme's `link`, which is wrong for a
@@ -260,7 +260,7 @@ impl TextViewStyle {
         self
     }
 
-    /// Ghostex fork: keep the arrow over selectable text instead of the I-beam,
+    /// Captain fork: keep the arrow over selectable text instead of the I-beam,
     /// while links, decorated references and linked images keep the pointing
     /// hand. Selection keeps working.
     pub fn with_arrow_over_text(mut self, arrow_over_text: bool) -> Self {
@@ -268,13 +268,13 @@ impl TextViewStyle {
         self
     }
 
-    /// Ghostex fork: draw `**strong**` text at this weight instead of bold.
+    /// Captain fork: draw `**strong**` text at this weight instead of bold.
     pub fn strong_weight(mut self, weight: FontWeight) -> Self {
         self.strong_weight = weight;
         self
     }
 
-    /// Ghostex fork: draw `**strong**` text in this colour instead of the
+    /// Captain fork: draw `**strong**` text in this colour instead of the
     /// running text's (`None` keeps it).
     pub fn strong_color(mut self, color: Option<Hsla>) -> Self {
         self.strong_color = color;

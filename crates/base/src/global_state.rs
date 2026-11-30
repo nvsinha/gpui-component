@@ -117,13 +117,13 @@ impl GlobalState {
     }
 
     /// Enters the table cell being prepainted or painted.
-    // Ghostex fork: only upstream's table layout (`TableCellElement`) calls this.
+    // Captain fork: only upstream's table layout (`TableCellElement`) calls this.
     #[allow(dead_code)]
     pub(crate) fn push_table_cell(&self, bounds: Bounds<Pixels>) {
         self.table_cell_stack.borrow_mut().push(bounds);
     }
 
-    // Ghostex fork: only upstream's table layout (`TableCellElement`) calls this.
+    // Captain fork: only upstream's table layout (`TableCellElement`) calls this.
     #[allow(dead_code)]
     pub(crate) fn pop_table_cell(&self) {
         self.table_cell_stack.borrow_mut().pop();

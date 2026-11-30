@@ -31,10 +31,10 @@ pub(crate) fn parse(source: &str, cx: &mut NodeContext) -> Result<ParsedDocument
 
 /// Punctuation that ends a bare address: CJK and full-width punctuation, curly quotes and the
 /// ellipsis. GFM ends an autolink literal only at ASCII punctuation, so in `页（http://a/?x=1），见`
-/// it kept `），见` as part of the address (Ghostex #762). None of these is written inside a real
+/// it kept `），见` as part of the address (Captain #762). None of these is written inside a real
 /// URL, and letters of any script (an IDN host, a CJK path) still carry on, including the letters
 /// among the CJK symbols (々 〆 〇, the Hangzhou numerals, the kana repeat marks, 〸 〹 〺 〻 〼),
-/// so `https://ja.wikipedia.org/wiki/佐々木` stays whole. Ghostex's link list (`gx-chat-core`
+/// so `https://ja.wikipedia.org/wiki/佐々木` stays whole. Captain's link list (`gx-chat-core`
 /// transcript/markdown_links.rs) ends addresses at the same characters.
 fn ends_bare_link(character: char) -> bool {
     matches!(
@@ -61,7 +61,7 @@ fn ends_bare_link(character: char) -> bool {
 /// (`https://example.com。au/login` is not `https://example.com`), so such an address is not
 /// linked at all. A dot that ends the sentence (whitespace, the end of the text, or a CJK
 /// character after it, as in `见 https://example.com。` or `https://example.com。我们`) is
-/// punctuation, and the address before it is linked (re-check of #762). Ghostex's link list
+/// punctuation, and the address before it is linked (re-check of #762). Captain's link list
 /// (`gx-chat-core` transcript/markdown_links.rs) applies the same rule.
 fn ends_in_host(address: &str, end: char, after: Option<char>) -> bool {
     if !matches!(end, '\u{3002}' | '\u{FF0E}' | '\u{FF61}') || dot_ends_sentence(after) {

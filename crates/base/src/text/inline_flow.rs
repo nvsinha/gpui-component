@@ -855,7 +855,7 @@ impl Element for InlineFlow {
                     fragment_style.white_space = WhiteSpace::Nowrap;
                     fragment_style.text_align = gpui::TextAlign::Left;
                     if let Some(reference) = reference.as_ref().filter(|_| *clamped) {
-                        // Ghostex fork: GPUI decides whether to shorten with the style's font,
+                        // Captain fork: GPUI decides whether to shorten with the style's font,
                         // not the runs', so a chip in its own font (a command chip's mono, wider
                         // than the prose) measured as fitting and was clipped with no ellipsis.
                         if let Some(family) = reference.link.font_family.clone() {
@@ -905,7 +905,7 @@ impl Element for InlineFlow {
                         point(bounds.left(), bounds.top() + selection_bounds.top()),
                         size(bounds.size.width, selection_bounds.size.height),
                     ));
-                    // Ghostex fork: a chip with hover buttons keeps whether the
+                    // Captain fork: a chip with hover buttons keeps whether the
                     // pointer is on it or its bar, keyed by its place in this
                     // paragraph.
                     let hover = reference
@@ -920,7 +920,7 @@ impl Element for InlineFlow {
                                 |_, _| super::inline_link::InlineLinkHover::default(),
                             )
                         });
-                    // Ghostex fork: the hover bar goes below the chip, at its
+                    // Captain fork: the hover bar goes below the chip, at its
                     // bottom right corner, unless the clip this paragraph is
                     // drawn in (the transcript's visible area) has no room for
                     // it there and has room above.
@@ -2055,7 +2055,7 @@ enum ShapedSpan {
         range: Range<usize>,
         line: Box<ShapedLine>,
         padding: Pixels,
-        /// Ghostex fork: a host chip's leading and trailing edges, counted
+        /// Captain fork: a host chip's leading and trailing edges, counted
         /// when a measured range starts or ends where the chip does, as the
         /// flow gives them only to the chip's first and last fragments.
         chip_edges: (Pixels, Pixels),
@@ -2082,7 +2082,7 @@ fn shaped_spans(
         let item_end = item_start + item.len();
         if item_end > hard_line.start && item_start < hard_line.end {
             match item {
-                // Ghostex fork: a reference is one piece as wide as the flow
+                // Captain fork: a reference is one piece as wide as the flow
                 // lays it out: its label, icon and frame, narrowed to the line.
                 // Measured as its label alone, a line that opens with a
                 // question tag looked to fit when it did not, and its last
@@ -2108,7 +2108,7 @@ fn shaped_spans(
                 } => {
                     let local_start = hard_line.start.max(item_start) - item_start;
                     let local_end = hard_line.end.min(item_end) - item_start;
-                    // Ghostex fork: split as the flow is, so a host chip's
+                    // Captain fork: split as the flow is, so a host chip's
                     // edges are counted on the fragments the flow pads.
                     let chip_spans = chip_spans(highlights);
                     for (segment, scale, chip) in
@@ -2859,7 +2859,7 @@ mod tests {
         }
     }
 
-    /// Ghostex fork: a line that opens with a framed reference chip and holds
+    /// Captain fork: a line that opens with a framed reference chip and holds
     /// a host's code chip wraps inside `wrap_width` at every width, and lays
     /// out every byte. The check that keeps a rest which fits on one line
     /// measured the line without the chips' icon, frame and padding, so at

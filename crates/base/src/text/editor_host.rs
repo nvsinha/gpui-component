@@ -170,7 +170,7 @@ impl RenderContext {
     /// Sets the font size body text inherits, which the block gaps and
     /// heading sizes are relative to.
     ///
-    /// Ghostex fork: the fork's blocks size from the window's text style (it
+    /// Captain fork: the fork's blocks size from the window's text style (it
     /// leaves out #3371's em-relative rhythm), so this has no effect.
     pub fn with_body_font_size(self, _size: Pixels) -> Self {
         self
@@ -250,7 +250,7 @@ impl BlockNode {
         app: &mut App,
     ) -> AnyElement {
         self.render_block(
-            // Ghostex fork: `NodeRenderOptions` has no flow position (#3371's
+            // Captain fork: `NodeRenderOptions` has no flow position (#3371's
             // gaps are left out), so only `is_last` is passed on.
             NodeRenderOptions {
                 ix,

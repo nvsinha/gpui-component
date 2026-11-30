@@ -36,48 +36,48 @@ pub struct InlineLink {
     pub icon_size: Pixels,
     pub gap: Pixels,
     pub color: Hsla,
-    /// Ghostex fork: the icon's own tint, when it differs from the label's
+    /// Captain fork: the icon's own tint, when it differs from the label's
     /// (an agent's logo in its brand colour beside a neutral label).
     pub icon_color: Option<Hsla>,
     /// Ellipsize from the start when the chip is wider than the line, so a
     /// path keeps its file name visible.
     pub truncate_start: bool,
-    /// Ghostex fork: an outlined box around the chip, or none.
+    /// Captain fork: an outlined box around the chip, or none.
     pub frame: Option<InlineLinkFrame>,
-    /// Ghostex fork: the label's weight, when it differs from the line's.
+    /// Captain fork: the label's weight, when it differs from the line's.
     pub font_weight: Option<FontWeight>,
-    /// Ghostex fork: the label is struck through.
+    /// Captain fork: the label is struck through.
     pub strikethrough: bool,
-    /// Ghostex fork: the label's typeface, when it differs from the line's
+    /// Captain fork: the label's typeface, when it differs from the line's
     /// (a chip drawn as inline code).
     pub font_family: Option<SharedString>,
-    /// Ghostex fork: the label's size relative to the line's.
+    /// Captain fork: the label's size relative to the line's.
     pub font_scale: Option<f32>,
-    /// Ghostex fork: buttons shown in a small bar at the chip's bottom right
+    /// Captain fork: buttons shown in a small bar at the chip's bottom right
     /// corner, below it, while the pointer is on the chip or the bar; the bar
     /// never covers the label.
     pub hover_actions: Vec<InlineLinkAction>,
-    /// Ghostex fork: how that bar looks.
+    /// Captain fork: how that bar looks.
     pub hover_bar: Option<InlineLinkBar>,
-    /// Ghostex fork: marks drawn after the label, each `gap` from what is
+    /// Captain fork: marks drawn after the label, each `gap` from what is
     /// before it (a session's state dot, the icon of the computer it is on).
     pub trailing: Vec<InlineLinkMark>,
-    /// Ghostex fork: marks drawn before the icon, each `gap` from what is
+    /// Captain fork: marks drawn before the icon, each `gap` from what is
     /// after it (the icon of the computer a session is on).
     pub leading: Vec<InlineLinkMark>,
-    /// Ghostex fork: clear room on each side of the chip, outside its frame,
+    /// Captain fork: clear room on each side of the chip, outside its frame,
     /// so it never touches the words beside it even when the text has no
     /// space there.
     pub margin_x: Pixels,
-    /// Ghostex fork: the widest the chip grows; a longer label ends in an
+    /// Captain fork: the widest the chip grows; a longer label ends in an
     /// ellipsis, as it does when the chip is wider than the line.
     pub max_width: Option<Pixels>,
-    /// Ghostex fork: a dotted line under the label (a session's name), faint
+    /// Captain fork: a dotted line under the label (a session's name), faint
     /// at rest and full strength under the pointer.
     pub underline: Option<InlineLinkUnderline>,
 }
 
-/// Ghostex fork: the dotted line under a chip's label. Text underlines are
+/// Captain fork: the dotted line under a chip's label. Text underlines are
 /// solid or wavy, so the dots are painted one by one on device pixels at the
 /// height an underline would sit; under the pointer `rest_opacity` fades to
 /// full strength over `fade` (zero for no motion), both ways.
@@ -180,7 +180,7 @@ fn underline_element(underline: &InlineLinkUnderline, left: Pixels, right: Pixel
     .into_any_element()
 }
 
-/// Ghostex fork: a mark a chip draws after its label.
+/// Captain fork: a mark a chip draws after its label.
 #[derive(Clone, Debug, PartialEq)]
 pub enum InlineLinkMark {
     /// A round dot, filled, or a ring of `ring` width when it is not zero.
@@ -229,7 +229,7 @@ impl InlineLinkMark {
     }
 }
 
-/// Ghostex fork: one button of a chip's hover bar. Its press goes to the link
+/// Captain fork: one button of a chip's hover bar. Its press goes to the link
 /// click handler with `url`, as a press on a link with that address would.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct InlineLinkAction {
@@ -240,7 +240,7 @@ pub struct InlineLinkAction {
     pub icon: SharedString,
 }
 
-/// Ghostex fork: the bar a chip's hover buttons sit in.
+/// Captain fork: the bar a chip's hover buttons sit in.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct InlineLinkBar {
     pub background: Hsla,
@@ -260,7 +260,7 @@ pub struct InlineLinkBar {
     pub shadow: Vec<BoxShadow>,
 }
 
-/// Ghostex fork: whether the pointer is on a chip or on its hover bar, kept
+/// Captain fork: whether the pointer is on a chip or on its hover bar, kept
 /// across frames so the bar stays while the pointer crosses into it.
 #[derive(Clone, Copy, Debug, Default)]
 pub(super) struct InlineLinkHover {
@@ -268,7 +268,7 @@ pub(super) struct InlineLinkHover {
     bar: bool,
 }
 
-/// Ghostex fork: the outlined box a chip can sit in (a chat's question tags):
+/// Captain fork: the outlined box a chip can sit in (a chat's question tags):
 /// `padding_x` inside a `border_width` edge on both ends, `radius` corners,
 /// and a fill only under the pointer.
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -278,7 +278,7 @@ pub struct InlineLinkFrame {
     pub border_color: Hsla,
     pub radius: Pixels,
     pub hover_background: Option<Hsla>,
-    /// Ghostex fork: the fill under the chip when the pointer is elsewhere.
+    /// Captain fork: the fill under the chip when the pointer is elsewhere.
     pub background: Option<Hsla>,
 }
 
@@ -609,7 +609,7 @@ pub(super) fn element(
         .into_any_element()
 }
 
-/// Ghostex fork: the bar of a chip's hover buttons, right-aligned below the
+/// Captain fork: the bar of a chip's hover buttons, right-aligned below the
 /// chip at its bottom right corner (above it when not `below`, which the flow
 /// decides from the room its clip leaves), shown while the pointer is on the
 /// chip or the bar. Its edge

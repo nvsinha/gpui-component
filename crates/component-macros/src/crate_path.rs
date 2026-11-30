@@ -4,7 +4,7 @@ use quote::quote;
 
 /// Resolve the consumer's GPUI API, preferring the Kit facade over a direct engine.
 ///
-/// Ghostex fork: Zed's own `gpui` package is looked up before `gpui-fast`, for workspaces
+/// Captain fork: Zed's own `gpui` package is looked up before `gpui-fast`, for workspaces
 /// that take GPUI from Zed's git repository: the crates declare an optional `gpui-fast`
 /// dependency, which the lookup would otherwise find although it is not linked.
 pub(crate) fn gpui() -> syn::Result<TokenStream> {

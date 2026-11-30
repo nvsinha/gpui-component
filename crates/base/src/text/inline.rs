@@ -66,7 +66,7 @@ impl InlineHighlight {
 
     /// Insets used by shaping, wrapping, painting, and table measurement alike.
     pub(super) fn code_insets(&self, font_size: Pixels, rem_size: Pixels) -> Edges<Pixels> {
-        // Ghostex fork: a host's chip draws its own ends (`FragmentChip`).
+        // Captain fork: a host's chip draws its own ends (`FragmentChip`).
         if self.font_size_scale.is_none() || self.chip.is_some() {
             return Edges::default();
         }

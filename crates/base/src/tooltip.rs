@@ -103,7 +103,7 @@ impl From<Option<Placement>> for ManagedTooltipPlacement {
 }
 
 /// Where a tooltip of `tooltip_size` goes for `placement`, kept `margin` inside the viewport.
-/// `clamp_x` false keeps an explicit placement's horizontal position (Ghostex: a presented
+/// `clamp_x` false keeps an explicit placement's horizontal position (Captain: a presented
 /// tooltip, which its host keeps inside the app window, may reach past this window's edges).
 fn tooltip_bounds(
     trigger_bounds: Bounds<Pixels>,
@@ -867,7 +867,7 @@ impl Element for TooltipOverlayPositioner {
             window.window_decorations(),
             window.client_inset().unwrap_or(px(0.)),
         );
-        // CDXC:Tooltips 2026-10-25 WHY: a presented tooltip draws in its own window (Ghostex's frosted tooltip host), which keeps it inside the app's main window; clamping it to this window too pinned a card wider than a narrow child window (the floating Files list) to that window's left edge, so it ran past the main window's right edge instead of opening leftwards under its trigger.
+        // CDXC:Tooltips 2026-10-25 WHY: a presented tooltip draws in its own window (Captain's frosted tooltip host), which keeps it inside the app's main window; clamping it to this window too pinned a card wider than a narrow child window (the floating Files list) to that window's left edge, so it ran past the main window's right edge instead of opening leftwards under its trigger.
         let tooltip_bounds = tooltip_bounds(
             self.trigger_bounds,
             tooltip_size,
@@ -878,7 +878,7 @@ impl Element for TooltipOverlayPositioner {
         );
         // CDXC:Tooltips 2026-09-24 SEE-ALSO: gpui's `Window::occlude_native_region` and its stock tooltip prepaint (`window.rs`), which dodge the same regions the same way; the desktop's CEF element records them.
         // CDXC:Tooltips 2026-10-25 WHY: a presented tooltip draws in a window of its own above
-        // native views (Ghostex's frosted tooltip host), so it keeps its placement instead of being
+        // native views (Captain's frosted tooltip host), so it keeps its placement instead of being
         // pushed out of their frames (gpui's stock tooltip prepaint does the same).
         let tooltip_bounds = if window.tooltip_presenter_active() {
             tooltip_bounds
@@ -890,7 +890,7 @@ impl Element for TooltipOverlayPositioner {
             )
         };
 
-        // Ghostex: a window with a tooltip presenter draws its tooltips in a window of their own
+        // Captain: a window with a tooltip presenter draws its tooltips in a window of their own
         // (the desktop's frosted tooltip host), so this one only reports where it would go.
         if window.tooltip_presenter_active()
             && let Some(view) = self.view.clone()

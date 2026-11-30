@@ -866,7 +866,7 @@ impl TextSelectionHandle {
     }
 
     /// Records the anchor cell during prepaint, before any participant paints.
-    // Ghostex fork: only upstream's table layout (`TableCellElement`) calls this.
+    // Captain fork: only upstream's table layout (`TableCellElement`) calls this.
     #[allow(dead_code)]
     pub(crate) fn record_table_cell(&self, bounds: Bounds<Pixels>, cx: &App) {
         let Some(state) = self.window_selection(cx) else {
@@ -1503,7 +1503,7 @@ impl WindowSelectionState {
         if self.is_active() {
             return Some(registration);
         }
-        // Ghostex fork: a `TextView`'s runs are its selectable document; they
+        // Captain fork: a `TextView`'s runs are its selectable document; they
         // are recorded on this quiet path as well, or no press could start a
         // run selection (upstream's #3407 added this path).
         let mut registration = registration;
